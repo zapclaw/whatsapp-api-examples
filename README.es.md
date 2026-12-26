@@ -16,7 +16,7 @@ una llamada REST.
 |---|---|---|
 | [`webhook-signature/`](webhook-signature) | Verificar `X-ZapClaw-Signature` sobre el cuerpo sin procesar, en tiempo constante, con un fixture firmado compartido | Node.js (Express), Python (Flask y `hmac` puro), PHP |
 | [`send/`](send) | Enviar un texto y una plantilla, reintentar con seguridad usando `Idempotency-Key`, interpretar cada respuesta | curl, Node.js (`fetch`), Python (`requests`), PHP (curl) |
-| [`postman/`](postman) | Una colección de Postman (v2.1) con los 35 endpoints, generada a partir del documento OpenAPI | Postman |
+| [`postman/`](postman) | Una colección de Postman (v2.1) con todos los endpoints, generada a partir del documento OpenAPI | Postman |
 
 ## Verificar la firma del webhook
 
@@ -193,8 +193,11 @@ Importa [`postman/zapclaw-api.postman_collection.json`](postman/zapclaw-api.post
 | `baseUrl` | `https://api.zapclaw.app` (ya definida) |
 
 La colección tiene una carpeta por área (Messages, Numbers, Media, Templates, Profile,
-Block, QR Codes, Automation, Analytics) y todos los endpoints de
-[`openapi.yaml`](postman/openapi.yaml), una copia de la [especificación publicada][openapi].
+Block, QR Codes, Automation, Analytics, Usage, Webhook deliveries, Admin API, AI agent
+keys) y todos los endpoints de [`openapi.yaml`](postman/openapi.yaml), una copia de la
+[especificación publicada][openapi]. La carpeta **Admin API** usa una clave de
+administración (`zc_admin_`) en `apiKey`, y la carpeta **AI agent keys** una clave de agente
+de IA (`zc_agent_`).
 
 Es generada, así que nunca se separa de la especificación:
 

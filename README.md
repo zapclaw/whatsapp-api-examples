@@ -14,7 +14,7 @@ Inbound messages are POSTed to your webhook; you send with a REST call.
 |---|---|---|
 | [`webhook-signature/`](webhook-signature) | Verify `X-ZapClaw-Signature` over the raw body, in constant time, with a shared signed fixture | Node.js (Express), Python (Flask and plain `hmac`), PHP |
 | [`send/`](send) | Send a text and a template, retry safely with `Idempotency-Key`, read every answer | curl, Node.js (`fetch`), Python (`requests`), PHP (curl) |
-| [`postman/`](postman) | A Postman collection (v2.1) with all 35 endpoints, generated from the OpenAPI document | Postman |
+| [`postman/`](postman) | A Postman collection (v2.1) with every endpoint, generated from the OpenAPI document | Postman |
 
 ## Verify webhook signatures
 
@@ -189,8 +189,10 @@ Import [`postman/zapclaw-api.postman_collection.json`](postman/zapclaw-api.postm
 | `baseUrl` | `https://api.zapclaw.app` (already set) |
 
 The collection has one folder per area (Messages, Numbers, Media, Templates, Profile,
-Block, QR Codes, Automation, Analytics) and every endpoint of
-[`openapi.yaml`](postman/openapi.yaml), a copy of [the published spec][openapi].
+Block, QR Codes, Automation, Analytics, Usage, Webhook deliveries, Admin API, AI agent
+keys) and every endpoint of [`openapi.yaml`](postman/openapi.yaml), a copy of
+[the published spec][openapi]. The **Admin API** folder takes an admin key (`zc_admin_`)
+in `apiKey`, and the **AI agent keys** folder an AI agent key (`zc_agent_`).
 
 It is generated, so it never drifts from the spec:
 

@@ -137,7 +137,7 @@ test('every operation in openapi.yaml is a request in the collection', () => {
   const collection = JSON.parse(collectionText);
   const requests = collection.item.flatMap((folder) => folder.item);
   assert.equal(requests.length, scanOperations(yamlText).size);
-  assert.equal(scanOperations(yamlText).size, 35);
+  assert.equal(scanOperations(yamlText).size, 118);
 });
 
 test('the send text and send template requests match the API', () => {

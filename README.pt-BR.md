@@ -15,7 +15,7 @@ com uma chamada REST.
 |---|---|---|
 | [`webhook-signature/`](webhook-signature) | Validar o `X-ZapClaw-Signature` sobre o corpo bruto, em tempo constante, com um fixture assinado compartilhado | Node.js (Express), Python (Flask e `hmac` puro), PHP |
 | [`send/`](send) | Enviar um texto e um template, repetir com segurança usando `Idempotency-Key`, interpretar cada resposta | curl, Node.js (`fetch`), Python (`requests`), PHP (curl) |
-| [`postman/`](postman) | Uma coleção do Postman (v2.1) com os 35 endpoints, gerada a partir do documento OpenAPI | Postman |
+| [`postman/`](postman) | Uma coleção do Postman (v2.1) com todos os endpoints, gerada a partir do documento OpenAPI | Postman |
 
 ## Validar a assinatura do webhook
 
@@ -193,8 +193,11 @@ Importe [`postman/zapclaw-api.postman_collection.json`](postman/zapclaw-api.post
 | `baseUrl` | `https://api.zapclaw.app` (já preenchida) |
 
 A coleção tem uma pasta por área (Messages, Numbers, Media, Templates, Profile, Block,
-QR Codes, Automation, Analytics) e todos os endpoints do
-[`openapi.yaml`](postman/openapi.yaml), uma cópia da [especificação publicada][openapi].
+QR Codes, Automation, Analytics, Usage, Webhook deliveries, Admin API, AI agent keys) e
+todos os endpoints do [`openapi.yaml`](postman/openapi.yaml), uma cópia da
+[especificação publicada][openapi]. A pasta **Admin API** usa uma chave de administração
+(`zc_admin_`) em `apiKey`, e a pasta **AI agent keys** uma chave de agente de IA
+(`zc_agent_`).
 
 Ela é gerada, então nunca fica diferente da especificação:
 
